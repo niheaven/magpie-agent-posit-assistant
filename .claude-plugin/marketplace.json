@@ -1,0 +1,12 @@
+{
+  "name": "magpie-posit-assistant",
+  "owner": { "name": "niheaven" },
+  "plugins": [
+    {
+      "name": "magpie",
+      "source": "./posit-plugin",
+      "version": "1",
+      "description": "Lets magpie's Library write its MCP servers for Posit Assistant into this plugin's .mcp.json."
+    }
+  ]
+}

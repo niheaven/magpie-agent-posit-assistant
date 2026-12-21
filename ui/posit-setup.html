@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posit Assistant · MCP</title>
+<script src="_magpie/bridge.js"></script>
+<script type="module" src="posit-setup.js"></script>
+</head>
+<body>
+<section data-lang="en">
+  <p>Posit Assistant gets magpie's MCP servers through the Posit Assistant plugin <code>magpie</code>, in this plugin's folder:</p>
+  <ol>
+    <li>In Posit Assistant, <code>/plugin</code> → <b>Marketplaces</b> → add the folder you gave <code>magpie plugin add</code>.</li>
+    <li><b>Browse</b> → install <code>magpie</code>, and consent to its MCP servers.</li>
+    <li>Restart Posit Assistant after magpie writes a server.</li>
+  </ol>
+  <p>With <b>Library › MCP router</b> on, one hub entry is written and ticking servers changes nothing. Re-enable <code>magpie</code> in the plugin manager when a server's configuration changes.</p>
+</section>
+<section data-lang="zh" hidden>
+  <p>Posit Assistant 通过本插件文件夹里的 Posit Assistant 插件 <code>magpie</code> 拿到 magpie 的 MCP 服务器：</p>
+  <ol>
+    <li>在 Posit Assistant 里 <code>/plugin</code> → <b>Marketplaces</b> → 添加你执行 <code>magpie plugin add</code> 时给的那个文件夹。</li>
+    <li><b>Browse</b> → 安装 <code>magpie</code>，并在提示时同意它的 MCP 服务器。</li>
+    <li>magpie 写完服务器后重启 Posit Assistant。</li>
+  </ol>
+  <p>打开 <b>Library › MCP router</b> 时只写一条 hub 条目，勾选变化不碰文件。某个服务器的配置变了，要在插件管理器里重新启用 <code>magpie</code>。</p>
+</section>
+</body>
+</html>

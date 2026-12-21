@@ -1,0 +1,82 @@
+# 面向 Magpie 的 Posit Assistant
+
+[English](README.md) | 中文
+
+把 [Posit Assistant](https://assistant.posit.co) 接成 [Magpie](https://usemagpie.ai) 的 Agent。在 magpie 的 Agents 页给它选一个模型，它自己的 provider 和默认模型就指向 magpie 网关。
+
+包名：`magpie-agent-posit-assistant` · 在 Magpie 中的插件名称：`Posit Assistant` · [变更日志](CHANGELOG.md)
+
+## 目录
+
+- [安装](#安装)
+- [用法](#用法)
+- [它写什么](#它写什么)
+- [Library：skills、instructions、MCP](#libraryskillsinstructionsmcp)
+- [开发](#开发)
+
+## 安装
+
+在 Magpie → Plugins → Discover 中从仓库安装，或运行：
+
+```sh
+magpie plugin add github:niheaven/magpie-agent-posit-assistant
+```
+
+## 用法
+
+1. 在 magpie 的 Agents 页给 Posit Assistant 选一个模型。
+2. 重启 Posit Assistant。它在启动时读自己的文件。
+
+## 它写什么
+
+`~/.posit/ai/providers.json` 的 `providers.custom.magpie`：
+
+```json
+{
+  "type": "openai-compatible",
+  "baseUrl": "<magpie 网关>/v1",
+  "apiKeyHelper": { "command": "echo <网关 key>" },
+  "models": { "discovery": "off", "custom": [ ...每个 magpie 模型一条... ] }
+}
+```
+
+`~/.posit/assistant/settings.json`：`defaultModel.id`（选中的模型）和 `defaultModel.provider: "magpie"`。
+
+magpie 放开这个 agent 时，两处都恢复成你原来的值。你其他的 provider、你自己的模型，以及 `defaultModel.thinkingEffort` 和 `defaultModel.webSearch` 都不会被动。
+
+**key。** Posit Assistant 会去掉 `Authorization` 之类的保留头，所以 key 通过 `apiKeyHelper` 提供，命令是一行 shell。请用只含字母、数字和 `. _ : @ + = / -` 的命名网关 key；其他字符会被拒绝，不会写入。
+
+**Positron。** 只要 provider 条目里有 `apiKeyHelper`，Positron 就会忽略整条（包括 `baseUrl`），并且在它存在期间无法保存自己对 provider 的修改。magpie 连接期间，magpie provider 在 Positron 界面里看不到。Posit Assistant 本身（`pa` 和桌面版）不受影响。
+
+## Library：skills、instructions、MCP
+
+- skills：`~/.posit/assistant/skills`
+- instructions：`~/.posit/assistant/AGENTS.md`
+- MCP：本文件夹同时是一个 Posit Assistant 插件（`magpie`），用的是 Claude Code 的 `plugin.json` + `marketplace.json` 格式。Posit Assistant 从已安装插件的 `.mcp.json` 读 MCP 服务器，magpie 的 Library 用 `claude` 格式往那里写。仓库里不带任何网关地址或 key。
+
+启用 MCP：
+
+1. Posit Assistant 里 `/plugin` → **Marketplaces** → 添加 `niheaven/magpie-agent-posit-assistant`。
+2. **Browse** → 安装 `magpie`，并在提示时同意它的 MCP 服务器。
+3. 之后 Library 自己写：MCP router 关着时按勾选写各服务器，打开时只写一条 hub。写完重启 Posit Assistant。
+
+magpie 的 Agents 页末尾有一个面板，写着这几步。
+
+同意绑定服务器配置。配置不变就不需要重新同意；router 开着时只有一条 hub 条目，勾选变化不碰文件。网关地址或 key 变了，或者 router 关着时新增了服务器，就要在插件管理器里重新启用 `magpie`。
+
+先装 Posit 插件，再让 Library 写；没装时 Library 会在插件缓存目录里建一个空文件。
+
+## 开发
+
+本地开发时，选择包含此 `package.json` 的文件夹，或把其路径传给 `magpie plugin add`。
+
+无运行时或开发依赖；Node.js 22.12+（或 Bun）。
+
+```sh
+node scripts/check.mjs       # syntax check
+node --test tests/*.test.mjs # unit tests
+```
+
+## 许可
+
+[MIT License](LICENSE) · Copyright © 2026 Hsiao-nan Cheung
