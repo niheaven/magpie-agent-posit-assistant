@@ -33,6 +33,7 @@ magpie plugin add github:niheaven/magpie-agent-posit-assistant
 
 ```json
 {
+  "enabled": true,
   "type": "openai-compatible",
   "baseUrl": "<magpie 网关>/v1",
   "apiKeyHelper": { "command": "echo <网关 key>" },
@@ -41,6 +42,8 @@ magpie plugin add github:niheaven/magpie-agent-posit-assistant
 ```
 
 `~/.posit/assistant/settings.json`：`defaultModel.id`（选中的模型）和 `defaultModel.provider: "magpie"`。
+
+即使 `providers.default.enabled` 为 `false`，连接时也会启用 Magpie。Agents 页列出其他提供商的模型时，会应用 `providers.json` 中的默认启用状态、各提供商的 `enabled` 设置以及 `models.allow` 和 `models.deny` 列表。多个提供商声明同一模型 ID 时，只显示第一个符合条件的条目。
 
 magpie 放开这个 agent 时，两处都恢复成你原来的值。你其他的 provider、你自己的模型，以及 `defaultModel.thinkingEffort` 和 `defaultModel.webSearch` 都不会被动。
 

@@ -2,6 +2,7 @@
 // and shows the section for the window's language.
 const show = (lang) => {
   const want = String(lang || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  document.documentElement.lang = want;
   for (const section of document.querySelectorAll("[data-lang]")) {
     section.hidden = section.dataset.lang !== want;
   }

@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.1] - 2026-12-23
+
+### Fixed
+
+- Connecting explicitly enables the Magpie provider when providers are disabled by default.
+- The Agents picker applies provider enablement and model allow and deny lists before removing duplicate model IDs.
+- The MCP panel now shows the GitHub marketplace address, links to the repository and Posit documentation, and updates the document language when the window language changes.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

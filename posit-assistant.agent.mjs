@@ -169,12 +169,24 @@ export function connect({ gateway, models }) {
   }
   return {
     [PROVIDER_KEY]: {
+      enabled: true,
       type: "openai-compatible",
       baseUrl: gateway.v1,
       apiKeyHelper: { command: "echo " + key },
       models: { discovery: "off", custom: custom },
     },
   };
+}
+
+function visibleModelIds(models) {
+  const { custom, overrides, allow, deny } = models ?? {};
+  const ids = Array.isArray(custom) ? custom.map(model => model?.id) : [];
+  if (overrides && typeof overrides === "object" && !Array.isArray(overrides)) {
+    for (const id of Object.keys(overrides)) ids.push(id);
+  }
+  const allowed = Array.isArray(allow) && allow.length ? new Set(allow) : null;
+  const denied = new Set(Array.isArray(deny) ? deny : []);
+  return ids.filter(id => typeof id === "string" && id && (!allowed || allowed.has(id)) && !denied.has(id));
 }
 
 // `own(input)` lists the models the user's own providers.json declares, for
@@ -188,29 +200,15 @@ export function own({ config } = {}) {
   }
   const out = [];
   const seen = new Set();
-  const add = (id, providerId) => {
-    if (typeof id !== "string" || id === "" || seen.has(id)) {
-      return;
-    }
-    seen.add(id);
-    out.push({ value: id, model: id, direct: providerId });
-  };
+  const defaultEnabled = providers.default?.enabled !== false;
   const list = (provider, providerId) => {
-    const models = provider && typeof provider === "object" ? provider.models : null;
-    if (!models || typeof models !== "object") {
+    if (!(provider?.enabled ?? defaultEnabled)) {
       return;
     }
-    if (Array.isArray(models.custom)) {
-      for (const m of models.custom) {
-        if (m && typeof m === "object") {
-          add(m.id, providerId);
-        }
-      }
-    }
-    if (models.overrides && typeof models.overrides === "object" && !Array.isArray(models.overrides)) {
-      for (const id of Object.keys(models.overrides)) {
-        add(id, providerId);
-      }
+    for (const id of visibleModelIds(provider?.models)) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push({ value: id, model: id, direct: providerId });
     }
   };
   for (const key of Object.keys(providers)) {
@@ -223,7 +221,7 @@ export function own({ config } = {}) {
           }
         }
       }
-    } else {
+    } else if (key !== "default") {
       list(provider, key);
     }
   }

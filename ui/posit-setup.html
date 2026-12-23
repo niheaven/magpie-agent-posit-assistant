@@ -8,22 +8,24 @@
 </head>
 <body>
 <section data-lang="en">
-  <p>Posit Assistant gets magpie's MCP servers through the Posit Assistant plugin <code>magpie</code>, in this plugin's folder:</p>
+  <p>Install the <code>magpie</code> plugin to use magpie's MCP servers in Posit Assistant.</p>
   <ol>
-    <li>In Posit Assistant, <code>/plugin</code> → <b>Marketplaces</b> → add the folder you gave <code>magpie plugin add</code>.</li>
+    <li>In Posit Assistant, open <code>/plugin</code> → <b>Marketplaces</b> and add <a href="https://github.com/niheaven/magpie-agent-posit-assistant" target="_blank" rel="noopener noreferrer"><code>niheaven/magpie-agent-posit-assistant</code></a>.</li>
     <li><b>Browse</b> → install <code>magpie</code>, and consent to its MCP servers.</li>
     <li>Restart Posit Assistant after magpie writes a server.</li>
   </ol>
-  <p>With <b>Library › MCP router</b> on, one hub entry is written and ticking servers changes nothing. Re-enable <code>magpie</code> in the plugin manager when a server's configuration changes.</p>
+  <p>With <b>Library › MCP router</b> on, magpie writes one hub entry. Changing the server selection leaves the file unchanged. Re-enable <code>magpie</code> in the plugin manager when the written configuration changes.</p>
+  <p><a href="https://assistant.posit.co/docs/features/plugins/" target="_blank" rel="noopener noreferrer">Posit Assistant plugin guide</a></p>
 </section>
 <section data-lang="zh" hidden>
-  <p>Posit Assistant 通过本插件文件夹里的 Posit Assistant 插件 <code>magpie</code> 拿到 magpie 的 MCP 服务器：</p>
+  <p>安装 <code>magpie</code> 插件后，就能在 Posit Assistant 里使用 magpie 的 MCP 服务器。</p>
   <ol>
-    <li>在 Posit Assistant 里 <code>/plugin</code> → <b>Marketplaces</b> → 添加你执行 <code>magpie plugin add</code> 时给的那个文件夹。</li>
+    <li>在 Posit Assistant 里打开 <code>/plugin</code> → <b>Marketplaces</b>，添加 <a href="https://github.com/niheaven/magpie-agent-posit-assistant" target="_blank" rel="noopener noreferrer"><code>niheaven/magpie-agent-posit-assistant</code></a>。</li>
     <li><b>Browse</b> → 安装 <code>magpie</code>，并在提示时同意它的 MCP 服务器。</li>
     <li>magpie 写完服务器后重启 Posit Assistant。</li>
   </ol>
   <p>打开 <b>Library › MCP router</b> 时只写一条 hub 条目，勾选变化不碰文件。某个服务器的配置变了，要在插件管理器里重新启用 <code>magpie</code>。</p>
+  <p><a href="https://assistant.posit.co/docs/features/plugins/" target="_blank" rel="noopener noreferrer">Posit Assistant 插件指南（英文）</a></p>
 </section>
 </body>
 </html>

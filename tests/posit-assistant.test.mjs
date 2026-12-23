@@ -17,6 +17,7 @@ test("connect returns the one provider entry magpie owns", () => {
 
   assert.deepEqual(Object.keys(out), ["providers.custom.magpie"]);
   const p = provider(out);
+  assert.equal(p.enabled, true);
   assert.equal(p.type, "openai-compatible");
   assert.equal(p.baseUrl, gateway.v1);
   assert.deepEqual(p.apiKeyHelper, { command: "echo " + gateway.key });
@@ -164,6 +165,42 @@ test("own lists the models of every provider but magpie's own entry", () => {
     { value: "claude-mine", model: "claude-mine", direct: "anthropic" },
     { value: "claude-override", model: "claude-override", direct: "anthropic" },
     { value: "relay-model", model: "relay-model", direct: "relay" },
+  ]);
+});
+
+test("own applies provider defaults and explicit overrides before deduplication", () => {
+  const models = { custom: [{ id: "shared" }] };
+  const providers = {
+    default: { enabled: false },
+    openai: { models },
+    custom: {
+      hidden: { enabled: false, models },
+      relay: { enabled: true, models },
+    },
+  };
+  const expected = [{ value: "shared", model: "shared", direct: "relay" }];
+  assert.deepEqual(own({ config: { providers } }), expected);
+  providers.default.enabled = true;
+  providers.openai.enabled = false;
+  assert.deepEqual(own({ config: { providers } }), expected);
+});
+
+test("own filters custom models and overrides per provider before deduplication", () => {
+  const providers = {
+    openai: {
+      models: {
+        allow: ["first", "shared", "override"],
+        deny: ["shared"],
+        custom: [{ id: "first" }, { id: "shared" }, { id: "outside" }],
+        overrides: { shared: {}, override: {}, excluded: {} },
+      },
+    },
+    custom: { relay: { models: { allow: [], overrides: { shared: {} } } } },
+  };
+  assert.deepEqual(own({ config: { providers } }), [
+    { value: "first", model: "first", direct: "openai" },
+    { value: "override", model: "override", direct: "openai" },
+    { value: "shared", model: "shared", direct: "relay" },
   ]);
 });
 

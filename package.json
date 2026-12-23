@@ -1,6 +1,6 @@
 {
   "name": "magpie-agent-posit-assistant",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Posit Assistant (assistant.posit.co) as a magpie agent: pick one of magpie's models for it on the Agents page",
   "type": "module",
   "author": "Hsiao-nan Cheung",
