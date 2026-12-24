@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.3] - 2026-12-24
+
+### Added
+
+- Show CI status and the package version in both READMEs.
+
+### Changed
+
+- Use OpenAI Responses for all Magpie models. The gateway handles upstream protocol translation.
+- Advertise native web search and use Posit Assistant’s thinking effort setting. Clear any existing Magpie **Effort** override before upgrading.
+
 ## [0.1.2] - 2026-12-24
 
 ### Fixed

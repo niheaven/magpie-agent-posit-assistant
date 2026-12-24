@@ -31,7 +31,7 @@ test("connect returns the one provider entry magpie owns", () => {
   assert.equal(m.supportsTools, true);
   assert.equal(m.supportsImages, false);
   assert.equal(m.supportsToolResultImages, false);
-  assert.equal(m.supportsWebSearch, false);
+  assert.equal(m.supportsWebSearch, true);
 });
 
 test("a model with no name of its own is named by its id", () => {
@@ -43,7 +43,7 @@ test("a model without a string id is left out", () => {
   assert.deepEqual(custom(out).map((m) => m.id), ["kept"]);
 });
 
-test("the protocol follows the model's native endpoints", () => {
+test("all Magpie models use Responses regardless of their native endpoints", () => {
   const out = connect({
     gateway,
     models: [
@@ -57,9 +57,9 @@ test("the protocol follows the model's native endpoints", () => {
     custom(out).map((m) => [m.id, m.protocol]),
     [
       ["responses", "openai-responses"],
-      ["chat", "openai-chat"],
-      ["unknown", "openai-chat"],
-      ["odd", "openai-chat"],
+      ["chat", "openai-responses"],
+      ["unknown", "openai-responses"],
+      ["odd", "openai-responses"],
     ]
   );
 });
@@ -253,7 +253,7 @@ test("the agent says where Posit Assistant keeps its model and settings", () => 
     mcpFormat: "claude",
     skills: "~/.posit/assistant/skills",
   });
-  assert.equal(agent.effort, true);
+  assert.ok(!agent.effort);
   assert.equal(agent.wsl, true);
   assert.deepEqual(agent.aliases, ["posit"]);
   assert.equal(agent.website, "https://assistant.posit.co/");

@@ -1,5 +1,8 @@
 # 面向 Magpie 的 Posit Assistant
 
+[![CI](https://github.com/niheaven/magpie-agent-posit-assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/niheaven/magpie-agent-posit-assistant/actions/workflows/ci.yml)
+[![版本](https://img.shields.io/github/package-json/v/niheaven/magpie-agent-posit-assistant?label=version)](CHANGELOG.md)
+
 [English](README.md) | 中文
 
 把 [Posit Assistant](https://assistant.posit.co) 接成 [Magpie](https://usemagpie.ai) 的 Agent。在 magpie 的 Agents 页给它选一个模型，它自己的 provider 和默认模型就指向 magpie 网关。
@@ -41,13 +44,17 @@ magpie plugin add github:niheaven/magpie-agent-posit-assistant
 }
 ```
 
+所有 Magpie 模型都使用 `openai-responses`。Posit Assistant 向网关的 `/v1/responses` 发送请求，Magpie 按需转换为上游模型的协议。
+
 `~/.posit/assistant/settings.json`：`defaultModel.id`（选中的模型）和 `defaultModel.provider: "magpie"`。
 
 即使 `providers.default.enabled` 为 `false`，连接时也会启用 Magpie。Agents 页列出其他提供商的模型时，会应用 `providers.json` 中的默认启用状态、各提供商的 `enabled` 设置以及 `models.allow` 和 `models.deny` 列表。多个提供商声明同一模型 ID 时，只显示第一个符合条件的条目。
 
 如果选中的 Magpie 模型从列表消失，同步会在写入提供商和启动设置之前停止。旧列表可能已过期，网关也可能已停止提供该模型。请在 Agents 页恢复模型可见性或改选其他模型，再继续同步。
 
-magpie 放开这个 agent 时，两处都恢复成你原来的值。你其他的 provider、你自己的模型，以及 `defaultModel.thinkingEffort` 和 `defaultModel.webSearch` 都不会被动。
+断开连接时，Magpie 会恢复原来的提供商和启动模型。同步不会改动其他提供商、自有模型或 Posit Assistant 的对话默认设置。
+
+所有 Magpie 模型都声明支持原生联网搜索。**联网搜索**和**思考强度**修改的是 Posit Assistant 新对话的默认值（`defaultModel.webSearch` 和 `defaultModel.thinkingEffort`），也可以在对话中单独调整。如果之前在 Magpie 中单独设置过 **Effort**，请在升级前清空该值，以免网关覆盖 Posit Assistant 的选择。
 
 **key。** Posit Assistant 会去掉 `Authorization` 之类的保留头，所以 key 通过 `apiKeyHelper` 提供，命令是一行 shell。请用只含字母、数字和 `. _ : @ + = / -` 的命名网关 key；其他字符会被拒绝，不会写入。
 

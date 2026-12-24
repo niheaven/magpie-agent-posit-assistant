@@ -80,7 +80,6 @@ export const agent = {
     mcpFormat: "claude",
     skills: "~/.posit/assistant/skills",
   },
-  effort: true,
   wsl: true,
   aliases: ["posit"],
   settings: [
@@ -102,8 +101,8 @@ export const agent = {
       default: false,
       label: "Web search",
       labels: { zh: "联网搜索" },
-      hint: "Whether new conversations may search the web. magpie's models are declared without web search.",
-      hints: { zh: "新对话是否可以使用联网搜索。magpie 的模型没有声明支持联网搜索。" },
+      hint: "Allow native web search in new conversations. You can change this in each Posit Assistant conversation.",
+      hints: { zh: "允许新对话使用原生联网搜索。你也可以在 Posit Assistant 的每个对话中单独调整。" },
     },
   ],
 };
@@ -131,11 +130,8 @@ function toModel(m) {
     supportsTools: true,
     supportsImages: Boolean(m.images),
     supportsToolResultImages: Boolean(m.images),
-    supportsWebSearch: false,
-    protocol:
-      Array.isArray(m.native_endpoints) && m.native_endpoints.indexOf("/v1/responses") !== -1
-        ? "openai-responses"
-        : "openai-chat",
+    supportsWebSearch: true,
+    protocol: "openai-responses",
   };
   if (isPositiveInt(m.output)) {
     entry.maxOutputTokens = m.output;
