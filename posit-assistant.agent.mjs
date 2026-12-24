@@ -152,7 +152,7 @@ function toModel(m) {
 //   gateway: { url, v1, key }   the gateway address and the agent's own key
 //   model:   the model picked, when there is one
 //   models:  every model magpie offers the agent
-export function connect({ gateway, models }) {
+export function connect({ gateway, model, models }) {
   const key = gateway ? gateway.key : "";
   if (typeof key !== "string" || !KEY_OK.test(key)) {
     throw new Error(
@@ -166,6 +166,12 @@ export function connect({ gateway, models }) {
     if (entry) {
       custom.push(entry);
     }
+  }
+  // Magpie also supplies a placeholder for unavailable models. Abort before either file is written.
+  if (model?.id && !custom.some(entry => entry.id === model.id)) {
+    throw new Error(
+      "Posit Assistant: " + model.id + " is missing from the model list. Make it visible again or choose another model."
+    );
   }
   return {
     [PROVIDER_KEY]: {

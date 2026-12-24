@@ -14,7 +14,9 @@
     <li><b>Browse</b> → install <code>magpie</code>, and consent to its MCP servers.</li>
     <li>Restart Posit Assistant after magpie writes a server.</li>
   </ol>
-  <p>With <b>Library › MCP router</b> on, magpie writes one hub entry. Changing the server selection leaves the file unchanged. Re-enable <code>magpie</code> in the plugin manager when the written configuration changes.</p>
+  <p>We recommend turning on <b>Library › MCP router</b>. Routed servers share one entry, so changing the selection leaves the file unchanged. Direct calls that bypass Magpie skip its tool defaults.</p>
+  <p>In <b>Library › MCP servers</b>, open a server's tool list and set defaults for omitted parameters only. Explicit arguments win.</p>
+  <p>Re-enable <code>magpie</code> in the Posit plugin manager to consent when the written server configuration changes (e.g. gateway address/key or a new direct server).</p>
   <p><a href="https://assistant.posit.co/docs/features/plugins/" target="_blank" rel="noopener noreferrer">Posit Assistant plugin guide</a></p>
 </section>
 <section data-lang="zh" hidden>
@@ -24,7 +26,9 @@
     <li><b>Browse</b> → 安装 <code>magpie</code>，并在提示时同意它的 MCP 服务器。</li>
     <li>magpie 写完服务器后重启 Posit Assistant。</li>
   </ol>
-  <p>打开 <b>Library › MCP router</b> 时只写一条 hub 条目，勾选变化不碰文件。某个服务器的配置变了，要在插件管理器里重新启用 <code>magpie</code>。</p>
+  <p>建议打开 <b>Library › MCP router</b>。走 Router 的服务器共用一个入口，调整勾选无需改写文件。绕过 Magpie 的直连调用不会应用 Magpie 的默认值。</p>
+  <p>在 <b>Library › MCP servers</b> 打开服务器的工具列表，展开工具即可设置默认值。Magpie 只补齐未传入的参数，显式传入的值优先。</p>
+  <p>写入的服务器配置变化时（例如网关地址/key 或新增直连服务器），要在 Posit 插件管理器里重新启用 <code>magpie</code> 表示同意。</p>
   <p><a href="https://assistant.posit.co/docs/features/plugins/" target="_blank" rel="noopener noreferrer">Posit Assistant 插件指南（英文）</a></p>
 </section>
 </body>

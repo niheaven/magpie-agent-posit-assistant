@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] - 2026-12-24
+
+### Fixed
+
+- Stop a sync before it overwrites the provider catalog if the selected startup model is missing. The error names the model and explains how to resume syncing.
+
+### Changed
+
+- Explain MCP routing, tool defaults and when to renew consent in the setup panel and both READMEs.
+
 ## [0.1.1] - 2026-12-23
 
 ### Fixed

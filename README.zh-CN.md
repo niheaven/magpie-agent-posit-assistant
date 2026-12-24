@@ -45,6 +45,8 @@ magpie plugin add github:niheaven/magpie-agent-posit-assistant
 
 即使 `providers.default.enabled` 为 `false`，连接时也会启用 Magpie。Agents 页列出其他提供商的模型时，会应用 `providers.json` 中的默认启用状态、各提供商的 `enabled` 设置以及 `models.allow` 和 `models.deny` 列表。多个提供商声明同一模型 ID 时，只显示第一个符合条件的条目。
 
+如果选中的 Magpie 模型从列表消失，同步会在写入提供商和启动设置之前停止。旧列表可能已过期，网关也可能已停止提供该模型。请在 Agents 页恢复模型可见性或改选其他模型，再继续同步。
+
 magpie 放开这个 agent 时，两处都恢复成你原来的值。你其他的 provider、你自己的模型，以及 `defaultModel.thinkingEffort` 和 `defaultModel.webSearch` 都不会被动。
 
 **key。** Posit Assistant 会去掉 `Authorization` 之类的保留头，所以 key 通过 `apiKeyHelper` 提供，命令是一行 shell。请用只含字母、数字和 `. _ : @ + = / -` 的命名网关 key；其他字符会被拒绝，不会写入。
@@ -61,11 +63,13 @@ magpie 放开这个 agent 时，两处都恢复成你原来的值。你其他的
 
 1. Posit Assistant 里 `/plugin` → **Marketplaces** → 添加 `niheaven/magpie-agent-posit-assistant`。
 2. **Browse** → 安装 `magpie`，并在提示时同意它的 MCP 服务器。
-3. 之后 Library 自己写：MCP router 关着时按勾选写各服务器，打开时只写一条 hub。写完重启 Posit Assistant。
+3. 建议打开 **Library › MCP router**，为 Posit Assistant 勾选服务器。等 Library 写入 `.mcp.json` 后，重启 Posit Assistant。
 
 magpie 的 Agents 页末尾有一个面板，写着这几步。
 
-同意绑定服务器配置。配置不变就不需要重新同意；router 开着时只有一条 hub 条目，勾选变化不碰文件。网关地址或 key 变了，或者 router 关着时新增了服务器，就要在插件管理器里重新启用 `magpie`。
+- **路由方式**。走 Router 的服务器共用一个入口，调整勾选无需改写文件。直连服务器各有一条配置。
+- **工具默认参数**。在 **Library › MCP servers** 打开服务器的工具列表，展开工具即可设置默认值。所有通过 Magpie 调用该工具的 Agent 都会用到这些设置。Magpie 只补齐未传入的顶层参数（例如 `language`），显式传入的 `false`、`0` 等值保持不变。绕过 Magpie 的直连调用不会应用这些默认值。
+- **重新授权**。如果写入文件的服务器配置发生变化，例如网关地址或密钥变更、新增直连服务器，请在 Posit 插件管理器中重新启用 `magpie` 并确认授权。
 
 先装 Posit 插件，再让 Library 写；没装时 Library 会在插件缓存目录里建一个空文件。
 

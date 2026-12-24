@@ -124,6 +124,23 @@ test("images are declared from the model's own flag", () => {
   );
 });
 
+test("connect refuses to replace the catalog when the startup model is missing", () => {
+  const model = { id: "auto/picked", name: "auto/picked", context: 0, output: 0, images: false, efforts: [] };
+  for (const models of [undefined, [], [{ id: "other" }], [{ id: "other", name: model.id }]]) {
+    assert.throws(() => connect({ gateway, model, models }), /auto\/picked.*visible.*choose another model/);
+  }
+});
+
+test("connect uses the catalog metadata once when the startup model returns", () => {
+  const model = { id: "auto/picked" };
+  const models = [{ id: "other" }, { id: model.id, context: 128000, native_endpoints: ["/v1/responses"] }];
+  const entries = custom(connect({ gateway, model, models }));
+  assert.deepEqual(entries.map(m => m.id), ["other", model.id]);
+  assert.equal(entries[1].maxContextLength, 128000);
+  assert.equal(entries[1].protocol, "openai-responses");
+  assert.deepEqual(custom(connect({ gateway, model: { id: "" }, models })), entries);
+});
+
 test("connect writes no model list when magpie offers none", () => {
   assert.deepEqual(connect({ gateway, models: [] })["providers.custom.magpie"].models, {
     discovery: "off",
